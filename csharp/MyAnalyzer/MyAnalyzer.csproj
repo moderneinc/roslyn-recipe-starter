@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    
+    <PropertyGroup>
+        <TargetFramework>netstandard2.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <LangVersion>latest</LangVersion>
+        <NoWarn>RS2007;NU5128;NU5017;RS1038</NoWarn>
+        <EnforceExtendedAnalyzerRules>false</EnforceExtendedAnalyzerRules>
+        <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+        <RootNamespace>MyAnalyzer</RootNamespace>
+        <AssemblyName>MyAnalyzer</AssemblyName>
+        <IncludeBuildOutput>false</IncludeBuildOutput>
+        <BuildOutputTargetFolder>analyzers</BuildOutputTargetFolder>
+<!--        <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>-->
+<!--        <NoPackageAnalysis>true</NoPackageAnalysis>-->
+        <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);_AddAnalyzersToOutput</TargetsForTfmSpecificContentInPackage>
+    </PropertyGroup>
+    <PropertyGroup>
+        <PackageId>AndrewStakhov.MyAnalyzer</PackageId>
+        <Authors>Andrew Stakhov</Authors>
+        <Company>Moderne</Company>
+
+        <!-- Description and Tags -->
+        <Description>Demo Roslyn analyzer and fixup</Description>
+        <PackageTags>analyzer;fixup</PackageTags>
+<!--        <PackageProjectUrl>https://github.com/myorg/myrepo</PackageProjectUrl>-->
+    </PropertyGroup>
+    <PropertyGroup Label="Must include these for analyzer projects or it will fail packing (as they may be defaulted in .props file)">
+        <IncludeSymbols>false</IncludeSymbols>
+        <SymbolPackageFormat>symbols.nupkg</SymbolPackageFormat>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="4.14.0">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.14.0">
+            <PrivateAssets>all</PrivateAssets>
+<!--            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>-->
+        </PackageReference>
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.14.0" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <EmbeddedResource Update="Resources.resx">
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Update="Resources.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>Resources.resx</DependentUpon>
+        </Compile>
+    </ItemGroup>
+
+    <Target Name="_AddAnalyzersToOutput">
+        <ItemGroup>
+            <TfmSpecificPackageFile Include="$(OutputPath)\$(AssemblyName).dll" PackagePath="analyzers/dotnet/cs" />
+        </ItemGroup>
+    </Target>
+</Project>

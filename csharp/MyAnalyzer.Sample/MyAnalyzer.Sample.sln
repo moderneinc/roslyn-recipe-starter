@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyAnalyzer.Sample", "MyAnalyzer.Sample.csproj", "{4D1E0825-06A3-4C6C-BD4B-B383D58A0B69}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4D1E0825-06A3-4C6C-BD4B-B383D58A0B69}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4D1E0825-06A3-4C6C-BD4B-B383D58A0B69}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4D1E0825-06A3-4C6C-BD4B-B383D58A0B69}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4D1E0825-06A3-4C6C-BD4B-B383D58A0B69}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
