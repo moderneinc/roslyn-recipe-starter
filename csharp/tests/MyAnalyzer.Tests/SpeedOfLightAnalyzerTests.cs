@@ -1,24 +1,22 @@
 using System.Threading.Tasks;
-using Xunit;
-using Verifier =
-    Microsoft.CodeAnalysis.CSharp.Testing.XUnit.AnalyzerVerifier<
-        MyAnalyzer.SampleSemanticAnalyzer>;
+using MyAnalyzer.Tests.Verifiers;
+using Verifier = MyAnalyzer.Tests.Verifiers.CSharpAnalyzerVerifier<MyAnalyzer.SpeedOfLightAnalyzer>;
 
 namespace MyAnalyzer.Tests;
 
-public class SampleSemanticAnalyzerTests
+public class SpeedOfLightAnalyzerTests
 {
-    [Fact]
-    public async Task SetSpeedHugeSpeedSpecified_AlertDiagnostic()
+    [Test]
+    public async Task SetSpeedHigherThenSpeedOfLight_AlertDiagnostic()
     {
         const string text = """
-
+                            namespace Sample;
                             public class Program
                             {
                                 public void Main()
                                 {
                                     var spaceship = new Spaceship();
-                                    spaceship.SetSpeed(300000000);
+                                    spaceship.SetSpeed({|MY0001:300000000|});
                                 }
                             }
 
@@ -29,9 +27,6 @@ public class SampleSemanticAnalyzerTests
 
                             """;
 
-        var expected = Verifier.Diagnostic()
-            .WithLocation(7, 28)
-            .WithArguments("300000000");
-        await Verifier.VerifyAnalyzerAsync(text, expected);
+        await Verifier.VerifyAnalyzerAsync(text, Assemblies.AspNet100);
     }
 }

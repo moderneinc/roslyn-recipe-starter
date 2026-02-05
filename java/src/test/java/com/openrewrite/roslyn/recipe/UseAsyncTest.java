@@ -1,5 +1,6 @@
 package com.openrewrite.roslyn.recipe;
 
+import com.openrewrite.roslyn.recipe.andrewstakhov.myanalyzer.UseSetSpeedAsyncMD0001;
 import org.junit.jupiter.api.Test;
 import org.openrewrite.test.RecipeSpec;
 import org.openrewrite.test.RewriteTest;
@@ -13,7 +14,7 @@ public class UseAsyncTest implements RewriteTest {
     @Override
     public void defaults(RecipeSpec spec) {
         spec
-          .recipe(new MD0001UseAsync())
+          .recipe(new UseSetSpeedAsyncMD0001())
           .typeValidationOptions(TypeValidation.builder()
             .immutableExecutionContext(false).build());
     }

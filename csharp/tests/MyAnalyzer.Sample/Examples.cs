@@ -23,6 +23,6 @@ public class Examples
     public async Task ToStarsAsync()
     {
         var spaceship = new Spaceship();
-        spaceship.SetSpeed(42);
+        await spaceship.SetSpeedAsync(42);
     }
 }

@@ -27,6 +27,6 @@ public class UseSetSpeedAsyncMD0001 extends RoslynRecipe {
 
     @Override
     public @NlsRewrite.Description String getDescription() {
-        return "";
+        return "Blah.";
     }
 }
