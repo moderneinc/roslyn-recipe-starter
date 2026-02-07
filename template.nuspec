@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+    <metadata>
+        <id>Moderne.RoslynTemplate</id>
+        <version>0.0.0</version>
+        <authors>Moderne Inc</authors>
+        <owners>Moderne Inc</owners>
+        <license type="expression">MIT</license>
+        <requireLicenseAcceptance>false</requireLicenseAcceptance>
+        <description>Template project for roslyn based recipes</description>
+
+    </metadata>
+
+    <files>
+        <file 
+            src="**" 
+            target="content\" 
+            exclude="MyBuildpack.sln;nuget.config;.nuke\**;.template.build\**;.template.artifacts\**;artifacts\**;.tmp\**;.git\**;**\.dotnet\**;publish\**;**\.idea\**;**\.vs\**;**\bin\**;**\obj\**;**\*.user;\nuget\**;*.zip;build\Build.Template.cs;**\*.DotSettings"
+        />
+        <file
+                src=".nuke\parameters.json"
+                target="content\.nuke\parameters.json"
+        />
+    </files>
+    
+</package>

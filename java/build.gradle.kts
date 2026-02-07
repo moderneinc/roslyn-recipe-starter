@@ -1,45 +1,85 @@
-import groovy.json.JsonOutput
-
 plugins {
-    id("org.openrewrite.build.recipe-library") version "latest.release"
-    id("org.openrewrite.build.moderne-source-available-license") version "latest.release"
+    id("org.openrewrite.build.recipe-library-base") version "latest.release"
+
+    // This uses the nexus publishing plugin to publish to the moderne-dev repository
+    // Remove it if you prefer to publish by other means, such as the maven-publish plugin
+    id("org.openrewrite.build.publish") version "latest.release"
+    id("nebula.release") version "latest.release"
+
+    // Configures artifact repositories used for dependency resolution to include maven central and nexus snapshots.
+    // If you are operating in an environment where public repositories are not accessible, we recommend using a
+    // virtual repository which mirrors both maven central and nexus snapshots.
+    id("org.openrewrite.build.recipe-repositories") version "latest.release"
+}
+// Use Nerdbank.Gitversioning
+apply(from = "nbgv.gradle.kts")
+
+// Set as appropriate for your organization
+group = "com.yourorg"
+description = "Rewrite recipes."
+
+recipeDependencies {
+    parserClasspath("org.jspecify:jspecify:1.0.0")
 }
 
-group = "com.almirex"
-description = "Rewrite C# recipes based on Roslyn transformations."
-
 dependencies {
+    // The bom version can also be set to a specific version
+    // https://github.com/openrewrite/rewrite-recipe-bom/releases
     implementation(platform("org.openrewrite.recipe:rewrite-recipe-bom:latest.release"))
 
+    implementation("org.openrewrite:rewrite-csharp:0.31.0-SNAPSHOT")
     implementation("org.openrewrite:rewrite-java")
     implementation("org.openrewrite.recipe:rewrite-java-dependencies")
     implementation("org.openrewrite:rewrite-yaml")
+    implementation("org.openrewrite:rewrite-xml")
     implementation("org.openrewrite.meta:rewrite-analysis")
-    implementation("org.assertj:assertj-core:latest.release")
-    runtimeOnly("org.openrewrite:rewrite-java-17")
-    testImplementation("org.openrewrite:rewrite-xml")
 
-    testImplementation("org.openrewrite:rewrite-test")
+    // Refaster style recipes need the rewrite-templating annotation processor and dependency for generated recipes
+    // https://github.com/openrewrite/rewrite-templating/releases
+    annotationProcessor("org.openrewrite:rewrite-templating:latest.release")
+    implementation("org.openrewrite:rewrite-templating")
+    // The `@BeforeTemplate` and `@AfterTemplate` annotations are needed for refaster style recipes
+    compileOnly("com.google.errorprone:error_prone_core:latest.release") {
+        exclude("com.google.auto.service", "auto-service-annotations")
+        exclude("io.github.eisop","dataflow-errorprone")
+    }
+
+    // The RewriteTest class needed for testing recipes
+    testImplementation("org.openrewrite:rewrite-test") {
+        exclude(group = "org.slf4j", module = "slf4j-nop")
+    }
+    testImplementation("org.assertj:assertj-core:latest.release")
+
+    // Support for parsing different Java versions
+    testRuntimeOnly("org.openrewrite:rewrite-java-17")
+    testRuntimeOnly("org.openrewrite:rewrite-java-21")
+    testRuntimeOnly("org.openrewrite:rewrite-java-25")
+
+    // Need to have a slf4j binding to see any output enabled from the parser.
+    runtimeOnly("ch.qos.logback:logback-classic:1.5.+")
+
+    // Our recipe converts Guava's `Lists` type
+    testRuntimeOnly("com.google.guava:guava:latest.release")
+    testRuntimeOnly("org.apache.commons:commons-lang3:latest.release")
+    testRuntimeOnly("org.springframework:spring-core:latest.release")
+    testRuntimeOnly("org.springframework:spring-context:latest.release")
 }
+
 signing {
+    // To enable signing have your CI workflow set the "signingKey" and "signingPassword" Gradle project properties
     isRequired = false
 }
 
-tasks.register("generateGradleTasksJson") {
-    group = "custom"
-    description = "Outputs all tasks as formatted JSON into a file"
-
-    doLast {
-        val taskList = project.tasks.map {
-            mapOf(
-                "name" to it.name,
-                "description" to (it.description ?: ""),
-                "group" to (it.group ?: "")
-            )
-        }
-
-        val json = JsonOutput.prettyPrint(JsonOutput.toJson(taskList))
-        File("${project.projectDir}/build/.gradle-tasks.json").writeText(json)
-        println(json)
+configure<PublishingExtension> {
+    publications.withType<MavenPublication> {
+        suppressPomMetadataWarningsFor("runtimeElements")
     }
+}
+
+tasks.register("licenseFormat") {
+    println("License format task not implemented for rewrite-recipe-starter")
+}
+
+tasks.withType<JavaCompile> {
+    options.compilerArgs.add("-Arewrite.javaParserClasspathFrom=resources")
 }

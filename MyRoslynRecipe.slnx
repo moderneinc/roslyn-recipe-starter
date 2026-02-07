@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="csharp/src/MyRoslynRecipe.Analyzers/MyRoslynRecipe.Analyzers.csproj" />
+    <Project Path="csharp/src/MyRoslynRecipe.CodeFixes/MyRoslynRecipe.CodeFixes.csproj" />
+    <Project Path="csharp/src/MyRoslynRecipe.Package/MyRoslynRecipe.Package.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="csharp/tests/MyRoslynRecipe.Tests/MyRoslynRecipe.Tests.csproj" />
+  </Folder>
+  <Folder Name="/_solution/">
+    <Project Path="build.Analyzers/Build.Analyzers.csproj" />
+    <Project Path="build/_build.csproj">
+      <Build Solution="Debug|*" Project="false" />
+    </Project>
+  </Folder>
+</Solution>

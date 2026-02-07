@@ -25,7 +25,7 @@
       "type": "string",
       "enum": [
         "Clean",
-        "Compile",
+        "CleanObjBin",
         "GenerateRoslynRecipes",
         "GradleAssemble",
         "GradleBuild",
@@ -119,9 +119,10 @@
         "GradleVerifyPublicationReport",
         "GradleWrapper",
         "GradleWriteManifestProperties",
+        "NugetPack",
         "NugetPush",
         "Pack",
-        "Restore",
+        "PublishTemplate",
         "Test"
       ]
     },
@@ -196,14 +197,6 @@
   "allOf": [
     {
       "properties": {
-        "Configuration": {
-          "type": "string",
-          "description": "Configuration to build - Default is 'Debug' (local) or 'Release' (server)",
-          "enum": [
-            "Debug",
-            "Release"
-          ]
-        },
         "Module": {
           "type": "string",
           "description": "Target Module"
@@ -216,6 +209,10 @@
         "NugetFeed": {
           "type": "string",
           "description": "Nuget feed to which packages are pushed (default: https://api.nuget.org/v3/index.json)"
+        },
+        "ShouldPush": {
+          "type": "string",
+          "description": "Confirm you want to push to NuGet [Y(es) or N(o)]"
         },
         "Solution": {
           "type": "string",

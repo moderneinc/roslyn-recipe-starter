@@ -9,7 +9,6 @@
         <WarningsNotAsErrors>CS0618</WarningsNotAsErrors>
         <NoWarn>NU5104</NoWarn>
         <LangVersion>latest</LangVersion>
-        <PackageIcon>openrewrite.png</PackageIcon>
 <!--        <IncludeSymbols>true</IncludeSymbols>-->
 <!--        <SymbolPackageFormat>snupkg</SymbolPackageFormat>-->
     </PropertyGroup>

@@ -1,1 +1,1 @@
-rootProject.name = "rewrite-recipe-roslyn-starter"
+rootProject.name = "MyRoslynRecipe"

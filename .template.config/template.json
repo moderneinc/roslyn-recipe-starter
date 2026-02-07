@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Moderne Inc.",
+  "classifications": [
+    "OpenRewrite",
+    "Roslyn",
+    "Analyzers",
+    "CodeFixes"
+  ],
+  "identity": "MyRoslynRecipe.Template",
+  "name": "MyRoslynRecipe",
+  "shortName": "roslyn-recipe",
+  "sourceName": "MyRoslynRecipe",
+  "tags": {
+    "language": "C#",
+    "type": "solution"
+  },
+  "preferNameDirectory": true,
+  "symbols": {
+    "OrgName": {
+      "type": "parameter",
+      "datatype": "string",
+      "description": "The organization name used in the project.",
+      "defaultValue": "YourOrg",
+      "replaces": "YourOrg",
+      "isRequired": false
+    },
+    "OrgNameLower": {
+      "type": "generated",
+      "generator": "casing",
+      "parameters": {
+        "source": "OrgName",
+        "toLower": true
+      },
+      "replaces": "yourorg"
+    }
+  }
+}

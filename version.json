@@ -5,10 +5,5 @@
     "^refs/heads/main$",
     "^refs/tags/v\\d+\\.\\d+"
   ],
-  "cloudBuild": {
-    "buildNumber": {
-      "enabled": true
-    }
-  },
   "buildNumberOffset": -1
 }

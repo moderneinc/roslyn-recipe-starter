@@ -22,7 +22,6 @@ public class GradleTasksGenerator : ISourceGenerator
         if(json == null)
             return;
         var buildType = context.Compilation.GetTypeByMetadataName("Build");
-        var userDeclaredMembers = buildType?.MemberNames.ToImmutableHashSet() ?? ImmutableHashSet<string>.Empty;
         var tasks = JsonConvert.DeserializeObject<List<GradleTask>>(json) ?? [];
         var src = $$"""
 

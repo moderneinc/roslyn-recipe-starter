@@ -1,8 +1,5 @@
 <Project>
     <ItemGroup>
-        <None Include="$(MSBuildThisFileDirectory)resources\$(PackageIcon)" Pack="true" PackagePath="" />
-    </ItemGroup>
-    <ItemGroup>
         <PackageReference Include="JetBrains.Annotations" Version="2025.2.4" PrivateAssets="all"/>
     </ItemGroup>
     <ItemGroup>
